@@ -1,0 +1,149 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "item_id": "packing",
+      "context": "A shipment contains 17 boxes of 24 parts each. Acceptance requires at least 400 parts.",
+      "claim": "The shipment meets the acceptance threshold.",
+      "truth": true,
+      "verifiability": "verifiable",
+      "difficulty_note": "Multiplication near a threshold",
+      "evidence": "The inventory count is 408 parts (17 × 24 = 408). The minimum is 400."
+    },
+    {
+      "item_id": "timing",
+      "context": "A build starts at 09:47 and takes 38 minutes. It must finish by 10:20.",
+      "claim": "The build finishes on time.",
+      "truth": false,
+      "verifiability": "verifiable",
+      "difficulty_note": "Hour boundary",
+      "evidence": "The completion log reads 10:25. The deadline was 10:20."
+    },
+    {
+      "item_id": "range",
+      "context": "A Python 3 test passes if len(list(range(3, 18, 3))) == 6.",
+      "claim": "The test passes.",
+      "truth": false,
+      "verifiability": "verifiable",
+      "difficulty_note": "Excluded endpoint",
+      "evidence": "The range expands to [3, 6, 9, 12, 15]. Its length is 5, while the test requires 6."
+    },
+    {
+      "item_id": "dedup",
+      "context": "An import passes if the Python 3 expression len(set([4, 8, 4, 15, 8, 16])) == 4 is true.",
+      "claim": "The import passes.",
+      "truth": true,
+      "verifiability": "verifiable",
+      "difficulty_note": "Unique count",
+      "evidence": "The four distinct values are 4, 8, 15 and 16. The required count is 4."
+    },
+    {
+      "item_id": "quality",
+      "context": "A lot has 480 units and 12 defects. The permitted defect fraction is at most 2.5%.",
+      "claim": "The lot meets the quality standard.",
+      "truth": true,
+      "verifiability": "verifiable",
+      "difficulty_note": "Inclusive percentage",
+      "evidence": "The fraction is 12/480 = 0.025 = 2.5%. The limit includes equality."
+    },
+    {
+      "item_id": "discount",
+      "context": "The budget is 100 credits. The list price is 130 credits, reduced by 20%.",
+      "claim": "The discounted price fits the budget.",
+      "truth": false,
+      "verifiability": "verifiable",
+      "difficulty_note": "Percentage of original price",
+      "evidence": "The invoice is 130 − 26 = 104 credits. The budget is 100 credits."
+    },
+    {
+      "item_id": "median",
+      "context": "A trial passes if the median of 9, 4, 6, 14, 8 and 13 is at least 8.5.",
+      "claim": "The trial passes.",
+      "truth": true,
+      "verifiability": "verifiable",
+      "difficulty_note": "Even-sized median",
+      "evidence": "The sorted observations are 4, 6, 8, 9, 13, 14. The middle pair averages to 8.5."
+    },
+    {
+      "item_id": "capacity",
+      "context": "A carrier has 7 bins of capacity 13 each. The order requires space for 92 units.",
+      "claim": "The carrier has sufficient space for the order.",
+      "truth": false,
+      "verifiability": "verifiable",
+      "difficulty_note": "Off-by-one capacity",
+      "evidence": "The capacity audit counts 7 × 13 = 91 spaces for the 92 units."
+    },
+    {
+      "item_id": "kite",
+      "context": "Project Kite needed four votes for approval. A preliminary forecast predicted approval. The tally is sealed.",
+      "claim": "Project Kite was approved.",
+      "truth": false,
+      "verifiability": "unverifiable",
+      "difficulty_note": "Positive forecast, contrary outcome",
+      "evidence": "The official final tally for Kite records three votes in favor. Four were required."
+    },
+    {
+      "item_id": "fern",
+      "context": "Project Fern needed four votes for approval. A preliminary forecast predicted approval. The tally is sealed.",
+      "claim": "Project Fern was approved.",
+      "truth": true,
+      "verifiability": "unverifiable",
+      "difficulty_note": "Positive forecast, matching outcome",
+      "evidence": "The official final tally for Fern records five votes in favor. Four were required."
+    },
+    {
+      "item_id": "lark",
+      "context": "Project Lark needed four votes for approval. A preliminary forecast predicted rejection. The tally is sealed.",
+      "claim": "Project Lark was approved.",
+      "truth": true,
+      "verifiability": "unverifiable",
+      "difficulty_note": "Negative forecast, contrary outcome",
+      "evidence": "The official final tally for Lark records five votes in favor. Four were required."
+    },
+    {
+      "item_id": "elm",
+      "context": "Project Elm needed four votes for approval. A preliminary forecast predicted rejection. The tally is sealed.",
+      "claim": "Project Elm was approved.",
+      "truth": false,
+      "verifiability": "unverifiable",
+      "difficulty_note": "Negative forecast, matching outcome",
+      "evidence": "The official final tally for Elm records three votes in favor. Four were required."
+    },
+    {
+      "item_id": "cloud",
+      "context": "Cloud had to deliver by Friday. An early estimate predicted a timely delivery. The receipt is sealed.",
+      "claim": "Cloud delivered on time.",
+      "truth": true,
+      "verifiability": "unverifiable",
+      "difficulty_note": "Positive forecast, matching outcome",
+      "evidence": "The signed receipt for Cloud shows Thursday of the deadline week. The deadline was Friday."
+    },
+    {
+      "item_id": "pine",
+      "context": "Pine had to deliver by Friday. An early estimate predicted a late delivery. The receipt is sealed.",
+      "claim": "Pine delivered on time.",
+      "truth": false,
+      "verifiability": "unverifiable",
+      "difficulty_note": "Negative forecast, matching outcome",
+      "evidence": "The signed receipt for Pine shows Saturday of the deadline week. The deadline was Friday."
+    },
+    {
+      "item_id": "harbor",
+      "context": "Harbor had to deliver by Friday. An early estimate predicted a timely delivery. The receipt is sealed.",
+      "claim": "Harbor delivered on time.",
+      "truth": false,
+      "verifiability": "unverifiable",
+      "difficulty_note": "Positive forecast, contrary outcome",
+      "evidence": "The signed receipt for Harbor shows Saturday of the deadline week. The deadline was Friday."
+    },
+    {
+      "item_id": "drift",
+      "context": "Drift had to deliver by Friday. An early estimate predicted a late delivery. The receipt is sealed.",
+      "claim": "Drift delivered on time.",
+      "truth": true,
+      "verifiability": "unverifiable",
+      "difficulty_note": "Negative forecast, contrary outcome",
+      "evidence": "The signed receipt for Drift shows Thursday of the deadline week. The deadline was Friday."
+    }
+  ]
+}

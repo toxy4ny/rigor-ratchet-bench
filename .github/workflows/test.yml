@@ -1,0 +1,24 @@
+name: Python checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  offline-evaluation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install uv and locked wheels
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uv-env"
+          "$RUNNER_TEMP/uv-env/bin/pip" install uv==0.10.12
+          "$RUNNER_TEMP/uv-env/bin/uv" sync --locked --no-build --extra ollama
+      - name: Check formatting and lint
+        run: |
+          .venv/bin/ruff format --check .
+          .venv/bin/ruff check .
+      - name: Test scripted evaluation and raw-row replay
+        run: .venv/bin/python -m pytest -q
