@@ -36,6 +36,12 @@ diff -u results/demo/summary.json results/replayed.json
 
 The demo uses scripted responses through Inspect's mock provider. After dependency installation it works offline. A successful replay produces an empty diff. Supply **one** log and a **new** output directory each time. The exporter refuses to overwrite a run.
 
+The primary parser requires a separate final line. If you also want to measure dependence on formatting, use the optional analysis below. It checks the original ledger first, then accepts a single terminal marker on the last line even if prose precedes it. Report both coverages.
+
+```sh
+uv run --locked python -m ratchet.report sensitivity results/demo/rows.jsonl > results/secondary.json
+```
+
 ## Run a model
 
 For an existing local Ollama server with `tulu3:8b` installed, start with one matched triplet (21 generations).

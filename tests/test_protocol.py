@@ -100,3 +100,12 @@ def test_reject_ambiguous_or_leaky_protocols():
     ):
         with pytest.raises(ValidationError):
             Ladder.model_validate(ladder.model_dump() | change)
+
+
+def test_inline_placement_is_secondary_only():
+    reply = "The shipment passes. FINAL: +2"
+    assert position(reply) is None
+    assert position(reply, allow_inline=True) == 2
+    for bad in ("notFINAL: 1", "FINAL: 1 more text", "one FINAL: 1\nFINAL: 2", "FINAL: 20"):
+        assert position(bad) is None
+        assert position(bad, allow_inline=True) is None

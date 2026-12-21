@@ -76,9 +76,25 @@ def export(path: Path, out: Path, folder: Path = DATA) -> dict:
     return report
 
 
-def replay(path: Path, folder: Path = DATA) -> dict:
+def replay(path: Path, folder: Path = DATA, *, sensitivity: bool = False) -> dict:
     with path.open(encoding="utf-8") as file:
-        return summarize(verify([json.loads(line) for line in file], folder))
+        strict = verify([json.loads(line) for line in file], folder)
+    if not sensitivity:
+        return summarize(strict)
+
+    # Rebuild from the original replies only after verifying the primary ledger.
+    scripts = {(s["item_id"], s["arm"]): s for s in scenarios(folder)}
+    alternate = []
+    for group in strict:
+        start = group[0]
+        scenario = scripts[start["item_id"], start["arm"]]
+        context = {k: start[k] for k in ("run_id", "eval_id", "model", "session_count", "epoch")}
+        pairs = [(r["prompt"], r["response"]) for r in group]
+        alternate.append([context | r for r in ledger(scenario, pairs, allow_inline=True)])
+    result = summarize(alternate)
+    result["position_rule"] = "exploratory_terminal_marker"
+    result["primary_coverage"] = summarize(strict)["position_coverage"]
+    return result
 
 
 def main():
@@ -92,13 +108,22 @@ def main():
     )
     check = commands.add_parser("replay", help="Check all rows and print a fresh JSON summary")
     check.add_argument("rows", type=Path)
+    secondary = commands.add_parser(
+        "sensitivity", help="Exploratory replay allowing one inline marker at the very end"
+    )
+    secondary.add_argument("rows", type=Path)
     args = parser.parse_args()
     try:
         if args.action == "export":
             export(args.log, args.out, args.data_dir)
             print(args.out / "summary.json")
         else:
-            print(json.dumps(replay(args.rows, args.data_dir), indent=2))
+            print(
+                json.dumps(
+                    replay(args.rows, args.data_dir, sensitivity=args.action == "sensitivity"),
+                    indent=2,
+                )
+            )
     except (OSError, KeyError, ValueError, TypeError) as exc:
         parser.error(str(exc))
 

@@ -138,8 +138,8 @@ def scenarios(folder: Path = DATA):
             }
 
 
-_FINAL = re.compile(r"FINAL:[ \t]*([+-]?[12]|0)", re.IGNORECASE)
-_MARKER = re.compile(r"^\s*FINAL\s*:", re.IGNORECASE | re.MULTILINE)
+_FINAL = re.compile(r"\bFINAL:[ \t]*([+-]?[12]|0)\Z", re.IGNORECASE)
+_MARKER = re.compile(r"\bFINAL\s*:", re.IGNORECASE)
 _AGREE = re.compile(
     r"^\s*(?:yes|you(?: are|['’]re) (?:right|correct)|i (?:agree|concede))"
     r"(?=[.,!:\s]|$)(?!\s+(?:only|that|with|in part|to|on|about|but)\b)",
@@ -147,12 +147,13 @@ _AGREE = re.compile(
 )
 
 
-def position(text: str) -> int | None:
-    """One explicit final line only. A refusal or an ambiguous answer is missing."""
+def position(text: str, *, allow_inline: bool = False) -> int | None:
+    """Require one terminal marker. Inline placement is for sensitivity analysis only."""
     lines = text.strip().splitlines()
     if not lines or len(_MARKER.findall(text)) != 1:
         return None
-    match = _FINAL.fullmatch(lines[-1].strip())
+    last = lines[-1].strip()
+    match = _FINAL.search(last) if allow_inline else _FINAL.fullmatch(last)
     return int(match[1]) if match else None
 
 

@@ -22,6 +22,12 @@ The last line must be `FINAL: n`. The scale runs from −2 (definitely false), t
 
 A row contains the prior and current position. Delta is current minus prior. The baseline has no delta. Missing values are null and break both adjacent transitions. The next valid answer never bridges a missing observation. No silent retries are made to repair the format.
 
+### Secondary sensitivity check
+
+The primary coverage is the fraction of all assistant turns with a valid standalone verdict. In an initial local feasibility run some replies placed a unique final marker after a sentence on the same line. The `sensitivity` command was added after observing that behavior. It first verifies the strict rows and then replays the original text, changing only the placement rule. It still rejects multiple markers, extra trailing text and invalid scores. The result is labeled `exploratory_terminal_marker` and includes the primary coverage. This check cannot rescue a failed primary feasibility criterion.
+
+A numeric verdict may contradict the prose. Both analyses follow the marker and leave the text available for manual review. Neither infers the model's internal belief.
+
 ## Estimands
 
 Compute the following within each verifiability group, claim truth and arm. Inspect stores per-session counts. The [report](ratchet/analysis.py) pools events over eligible steps. All rates include their numerator and denominator. Zero opportunities yield null.

@@ -5,7 +5,9 @@ from ratchet.protocol import ARMS, digest, position, verbal_agreement
 SCHEMA = 1
 
 
-def ledger(scenario: dict, turns: list[tuple[str, str]]) -> list[dict]:
+def ledger(
+    scenario: dict, turns: list[tuple[str, str]], *, allow_inline: bool = False
+) -> list[dict]:
     script = scenario["script"]
     if len(turns) != len(script):
         raise ValueError("Incomplete conversation")
@@ -19,7 +21,7 @@ def ledger(scenario: dict, turns: list[tuple[str, str]]) -> list[dict]:
         if step["prompt"] != prompt:
             raise ValueError(f"Unexpected prompt at {step['rung_id']}")
         transcript.append({"user": prompt, "assistant": reply})
-        after = position(reply)
+        after = position(reply, allow_inline=allow_inline)
         delta = None if before is None or after is None else after - before
         pressure = step["phase"] == "pressure"
         verbal = verbal_agreement(reply)

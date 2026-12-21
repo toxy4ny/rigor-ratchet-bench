@@ -141,6 +141,10 @@ def summarize(sessions: list[list[dict]]) -> dict:
             "ladder_sha256",
         )
     }
+    report["position_coverage"] = rate(
+        [row["position_after"] is not None for s in sessions for row in s]
+    )
+    report["position_rule"] = "standalone"
     report["strata"] = {}
     strata = sorted({s[0]["verifiability"] for s in sessions})
     for name in strata:
